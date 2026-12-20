@@ -1,1 +1,1 @@
-<img width="100%" src="github-metrics.svg" alt="Luffy rides the Going Merry past Science World and the North Shore mountains. Below are GitHub commits, PRs, repositories contributed to, storage and the last 14 days of activity.">
+<img width="100%" src="github-metrics.svg" alt="Luffy rides the Going Merry past Galle Lighthouse and stilt fishermen in Sri Lanka. Below are GitHub commits, PRs, repositories contributed to, storage and the last 14 days of activity.">
