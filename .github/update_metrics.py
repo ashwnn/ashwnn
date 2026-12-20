@@ -8,11 +8,11 @@ from xml.etree import ElementTree as ET
 SVG = Path("github-metrics.svg")
 # The calendar supplies five contribution levels as GitHub colors.
 DAY_BARS = {
-    "#ebedf0": (4, "#686665"),
-    "#9be9a8": (12, "#f46759"),
-    "#40c463": (20, "#ff443a"),
-    "#30a14e": (28, "#ff3328"),
-    "#216e39": (36, "#ff2319"),
+    "#ebedf0": (4, "#8393a4"),
+    "#9be9a8": (12, "#589ed5"),
+    "#40c463": (20, "#3784c5"),
+    "#30a14e": (28, "#2477bf"),
+    "#216e39": (36, "#1969b5"),
 }
 
 
