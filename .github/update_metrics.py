@@ -6,12 +6,13 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 SVG = Path("github-metrics.svg")
-DAY_COLORS = {
-    "#ebedf0": "#3b3232",
-    "#9be9a8": "#9d4034",
-    "#40c463": "#d45640",
-    "#30a14e": "#f47b51",
-    "#216e39": "#ffd09d",
+# The calendar supplies five contribution levels as GitHub colors.
+DAY_BARS = {
+    "#ebedf0": (4, "#686665"),
+    "#9be9a8": (12, "#f46759"),
+    "#40c463": (20, "#ff443a"),
+    "#30a14e": (28, "#ff3328"),
+    "#216e39": (36, "#ff2319"),
 }
 
 
@@ -27,12 +28,17 @@ def refresh(data):
     fields = {node.get("id"): node for node in tree.iter() if node.get("id")}
     fields["commits"].text = f"{computed['commits']:,d}"
     fields["pulls"].text = f"{pulls:,d}"
-    fields["contributed"].text = "1 repo" if contributed == 1 else f"{contributed:,d} repos"
-    fields["storage"].text = computed["diskUsage"]
-    for tile, day in zip(fields["days"], computed["calendar"], strict=True):
-        tile.set("fill", DAY_COLORS[day["color"].lower()])
+    fields["contributed"].text = f"{contributed:,d}"
+    fields["repo-unit"].text = " repo" if contributed == 1 else " repos"
+    amount, unit = computed["diskUsage"].split()
+    fields["storage"].text = amount
+    fields["storage-unit"].text = f" {unit}"
+    for bar, day in zip(fields["days"], computed["calendar"], strict=True):
+        height, color = DAY_BARS[day["color"].lower()]
+        bar.set("height", str(height))
+        bar.set("fill", color)
 
-    # Only the selected aggregates and calendar colors belong in the public SVG.
+    # Only the selected aggregates and calendar levels belong in the public SVG.
     SVG.write_bytes(ET.tostring(tree.getroot(), encoding="utf-8") + b"\n")
 
 
