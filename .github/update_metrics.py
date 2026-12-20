@@ -2,10 +2,8 @@
 
 import json
 import sys
-from datetime import datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from zoneinfo import ZoneInfo
 
 SVG = Path("github-metrics.svg")
 DAY_COLORS = {
@@ -19,42 +17,18 @@ DAY_COLORS = {
 
 def refresh(data):
     user = data["user"]
-    activity = user["contributionsCollection"]
     computed = data["computed"]
-    repos = computed["repositories"]
-    counts = {
-        "commits": computed["commits"],
-        "pulls": activity["totalPullRequestContributions"],
-        "repos": user["repositories"]["totalCount"],
-        "followers": user["followers"]["totalCount"],
-        "contributed": user["repositoriesContributedTo"]["totalCount"],
-        "reviews": activity["totalPullRequestReviewContributions"],
-        "issues": activity["totalIssueContributions"],
-        "comments": user["issueComments"]["totalCount"],
-        "stars": repos["stargazers"],
-        "forks": repos["forks"],
-        "watchers": repos["watchers"],
-        "sponsors": user["sponsorshipsAsMaintainer"]["totalCount"],
-        "releases": repos["releases"],
-        "packages": user["packages"]["totalCount"],
-    }
+    pulls = user["contributionsCollection"]["totalPullRequestContributions"]
+    contributed = user["repositoriesContributedTo"]["totalCount"]
 
     ET.register_namespace("", "http://www.w3.org/2000/svg")
     parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
     tree = ET.parse(SVG, parser=parser)
     fields = {node.get("id"): node for node in tree.iter() if node.get("id")}
-    for name, count in counts.items():
-        fields[name].text = f"{count:,d}"
-    fields["contributed"].text += " repo" if counts["contributed"] == 1 else " repos"
+    fields["commits"].text = f"{computed['commits']:,d}"
+    fields["pulls"].text = f"{pulls:,d}"
+    fields["contributed"].text = "1 repo" if contributed == 1 else f"{contributed:,d} repos"
     fields["storage"].text = computed["diskUsage"]
-    fields["joined"].text = datetime.fromisoformat(user["createdAt"]).strftime("%b %Y")
-    fields["updated"].text = datetime.now(ZoneInfo("America/Vancouver")).strftime("%d %b %Y")
-    license_id = computed["licenses"]["favorite"]
-    preference = f"Preferred license is {license_id}." if license_id else "No license preference."
-    fields["description"].text = (
-        "A flock of birds crosses a red sun above a Gothic city. "
-        f"GitHub statistics include private contributions. {preference}"
-    )
     for tile, day in zip(fields["days"], computed["calendar"], strict=True):
         tile.set("fill", DAY_COLORS[day["color"].lower()])
 
