@@ -19,7 +19,6 @@ DAY_BARS = {
 def refresh(data):
     user = data["user"]
     computed = data["computed"]
-    pulls = user["contributionsCollection"]["totalPullRequestContributions"]
     contributed = user["repositoriesContributedTo"]["totalCount"]
 
     ET.register_namespace("", "http://www.w3.org/2000/svg")
@@ -27,7 +26,6 @@ def refresh(data):
     tree = ET.parse(SVG, parser=parser)
     fields = {node.get("id"): node for node in tree.iter() if node.get("id")}
     fields["commits"].text = f"{computed['commits']:,d}"
-    fields["pulls"].text = f"{pulls:,d}"
     fields["contributed"].text = f"{contributed:,d}"
     fields["repo-unit"].text = " repo" if contributed == 1 else " repos"
     amount, unit = computed["diskUsage"].split()
