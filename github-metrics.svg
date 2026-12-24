@@ -274,7 +274,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </g>
   <g id="metrics">
     <path d="M190 115V173M470 115V173M679 115V173" stroke="currentColor" stroke-opacity=".16" stroke-width="2" />
-    <text x="95" y="136" id="commits">7,378</text>
+    <text x="95" y="136" id="commits">7,423</text>
     <text x="95" y="173" class="label">Commits</text>
     <text x="330" y="136" id="contributed">85<tspan id="repo-unit" class="unit"> repos</tspan></text>
     <text x="330" y="173" class="label">Contributed to</text>
@@ -282,18 +282,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <text x="574" y="173" class="label">Storage</text>
     <text x="787" y="173" class="label">Last 14 days</text>
     <g id="days" transform="translate(711 136) scale(1 -1)">
-      <rect x="0" width="8" height="12" fill="#589ed5" />
-      <rect x="11" width="8" height="4" fill="#8393a4" />
+      <rect x="0" width="8" height="4" fill="#8393a4" />
+      <rect x="11" width="8" height="20" fill="#3784c5" />
       <rect x="22" width="8" height="20" fill="#3784c5" />
       <rect x="33" width="8" height="20" fill="#3784c5" />
-      <rect x="44" width="8" height="20" fill="#3784c5" />
+      <rect x="44" width="8" height="12" fill="#589ed5" />
       <rect x="55" width="8" height="12" fill="#589ed5" />
       <rect x="66" width="8" height="12" fill="#589ed5" />
       <rect x="77" width="8" height="12" fill="#589ed5" />
-      <rect x="88" width="8" height="12" fill="#589ed5" />
-      <rect x="99" width="8" height="20" fill="#3784c5" />
-      <rect x="110" width="8" height="36" fill="#1969b5" />
-      <rect x="121" width="8" height="20" fill="#3784c5" />
+      <rect x="88" width="8" height="20" fill="#3784c5" />
+      <rect x="99" width="8" height="36" fill="#1969b5" />
+      <rect x="110" width="8" height="20" fill="#3784c5" />
+      <rect x="121" width="8" height="12" fill="#589ed5" />
       <rect x="132" width="8" height="12" fill="#589ed5" />
       <rect x="143" width="8" height="4" fill="#8393a4" />
     </g>
